@@ -1,1 +1,15 @@
-# tohokubeautycollection-entry
+# 東北ビューティーコレクション エントリーフォーム
+
+[tohokubeautycollection-entry.netlify.app](https://tohokubeautycollection-entry.netlify.app/) のソースコードです。
+
+## ファイル構成
+
+- `index.html` - 東北ビューティーコレクション2027 エントリーフォーム（送信先：Google Apps Script「TBC2027エントリー受付」→ スプレッドシート「東北ビューティーコレクション2027_エントリー管理」）
+
+## デプロイ
+
+Netlify経由で自動デプロイされます。このリポジトリの `main` ブランチにpushされた内容が、本番サイトに反映されます。
+
+## 主催
+
+東北ビューティーコレクション実行委員会

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>東北ビューティーコレクション2027 エントリー</title>
+<meta name="description" content="東北ビューティーコレクション 公式エントリーフォーム">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4f2; --ink:#16141a; --sub:#6b6672; --line:#e6e0dc; --card:#ffffff;
+  --pink:#ff5c9a; --lilac:#9b7bff; --peach:#ffb48a; --mint:#5fd4c4;
+  --grad:linear-gradient(120deg,#ff5c9a 0%,#b06bff 55%,#6f8bff 100%);
+  --err:#e5384f; --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px;
+  overflow-x:hidden;
+}
+.en{font-family:"Montserrat",sans-serif;letter-spacing:.08em}
+
+/* progress */
+.progress{position:sticky;top:0;z-index:50;height:4px;background:rgba(0,0,0,.06)}
+.progress span{display:block;height:100%;width:0;background:var(--grad);transition:width .35s ease}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 20px 56px;background:#16141a;color:#fff;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75;z-index:-1}
+.b1{width:300px;height:300px;background:var(--pink);top:-90px;right:-80px}
+.b2{width:260px;height:260px;background:var(--lilac);bottom:-110px;left:-70px}
+.b3{width:160px;height:160px;background:var(--peach);top:40%;left:55%;opacity:.45}
+.hero-inner{max-width:640px;margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.3em;color:rgba(255,255,255,.75)}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+.title{margin-top:14px;font-family:"Montserrat",sans-serif;font-weight:800;font-style:italic;line-height:.95;font-size:clamp(40px,11.5vw,80px);letter-spacing:-.02em}
+.title .outline{display:block;color:transparent;-webkit-text-stroke:1.5px #fff}
+.title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-ja{margin-top:18px;font-weight:700;font-size:15px;letter-spacing:.12em}
+.catch{margin-top:20px;font-size:clamp(20px,5.6vw,26px);font-weight:900;line-height:1.5}
+.gradtext{background:linear-gradient(120deg,#ff7eb0,#c49bff 60%,#8fa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+
+main{max-width:640px;margin:0 auto;padding:0 16px 80px}
+.notice{margin:-26px 0 28px;position:relative;z-index:2;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(22,20,26,.08);font-size:13.5px;color:var(--sub)}
+.notice b{color:var(--ink)}
+.notice a{color:var(--lilac);font-weight:700}
+
+/* section */
+.sec{background:var(--card);border-radius:var(--radius);padding:26px 20px 8px;margin-bottom:18px;box-shadow:0 2px 0 rgba(0,0,0,.02),0 12px 32px rgba(22,20,26,.05)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.sec-no{font-family:"Montserrat",sans-serif;font-weight:800;font-style:italic;font-size:30px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-title{font-family:"Montserrat",sans-serif;font-weight:800;font-size:13px;letter-spacing:.22em}
+.sec-title small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:12px;letter-spacing:.05em;color:var(--sub)}
+
+.field{margin-bottom:20px}
+.field>label,.field>.label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}
+.req,.opt{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.05em}
+.req{background:var(--ink);color:#fff}
+.opt{background:#efebe8;color:var(--sub)}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:380px){.row{grid-template-columns:1fr}}
+
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#faf8f7;
+  border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;min-height:50px
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2316141a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input:focus,select:focus,textarea:focus{border-color:var(--lilac);background:#fff;box-shadow:0 0 0 4px rgba(155,123,255,.15)}
+input::placeholder,textarea::placeholder{color:#b5afb8}
+textarea{min-height:150px;resize:vertical}
+.with-unit{position:relative}
+.with-unit input{padding-right:48px}
+.with-unit .unit{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:"Montserrat",sans-serif;font-weight:700;color:var(--sub);font-size:14px}
+.age-box{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:#16141a;color:#fff;font-weight:700}
+.age-box .en{font-size:22px;margin-right:4px;letter-spacing:0}
+.zip{display:grid;grid-template-columns:1fr auto;gap:10px}
+.btn-sm{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:14px;padding:0 16px;background:#16141a;color:#fff;cursor:pointer;white-space:nowrap}
+.counter{text-align:right;font-family:"Montserrat",sans-serif;font-size:12px;color:var(--sub);margin-top:6px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;background:#fff;user-select:none}
+.chip input:checked+span{background:#16141a;color:#fff;border-color:#16141a}
+.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(155,123,255,.25)}
+#otherWrap{margin-top:10px;display:none}
+#guardianWrap{display:none}
+.size-btn{margin-left:auto;font:inherit;font-size:12px;font-weight:700;color:var(--lilac);background:none;border:1.5px solid rgba(155,123,255,.45);border-radius:999px;padding:4px 12px;cursor:pointer}
+dialog.size{margin:auto;border:0;border-radius:26px;padding:0;width:min(92vw,440px);max-height:88vh;color:var(--ink);background:#fff;box-shadow:0 30px 80px rgba(22,20,26,.45);overflow:hidden}
+dialog.size[open]{display:flex;flex-direction:column;animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+dialog.size::backdrop{background:rgba(22,20,26,.65);backdrop-filter:blur(4px)}
+.size-head{position:relative;isolation:isolate;overflow:hidden;background:#16141a;color:#fff;padding:22px 20px 20px;display:flex;align-items:flex-start;justify-content:space-between;flex:none}
+.size-head .blob{filter:blur(36px);opacity:.7}
+.size-head .s1{width:160px;height:160px;background:var(--pink);top:-70px;right:-40px}
+.size-head .s2{width:140px;height:140px;background:var(--lilac);bottom:-90px;left:-40px}
+.size-head small{display:block;font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:.3em;opacity:.75;font-weight:700}
+.size-head b{display:block;margin-top:4px;font-family:"Montserrat",sans-serif;font-style:italic;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.01em}
+.size-head p{margin-top:8px;font-size:12px;opacity:.85}
+.size-close{flex:none;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25);width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+.size-body{padding:16px 16px 20px;overflow:auto}
+.size-fig{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#faf8fc;margin-bottom:14px}
+.size-fig svg{flex:none;width:92px;height:auto}
+.size-fig ul{list-style:none;font-size:12.5px;line-height:1.9}
+.size-fig i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.size-group{font-family:"Montserrat",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.22em;color:var(--lilac);margin:14px 4px 6px}
+.size-group span{font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:.05em;color:var(--sub);font-weight:700;margin-left:6px}
+.size-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15px;text-align:center}
+.size-table th{font-size:11.5px;color:var(--sub);font-weight:700;padding:2px 4px}
+.size-table td{padding:11px 4px;background:#f6f3f1;font-family:"Montserrat",sans-serif;font-weight:500;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.size-table td:first-child{border-radius:12px 0 0 12px;font-weight:800;text-align:left;padding-left:16px;width:28%}
+.size-table td:last-child{border-radius:0 12px 12px 0}
+.size-table tbody tr{cursor:pointer}
+@media (hover:hover){.size-table tbody tr:hover td{background:#efe9f8}}
+.size-table tbody tr.on td{background:#16141a;color:#fff}
+.size-table tbody tr.on td:first-child{background:var(--grad)}
+.size-note{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.8}
+.size-note b{color:var(--ink)}
+.chips.stack{flex-direction:column;align-items:stretch}
+.chips.stack .chip span{display:flex;justify-content:space-between;align-items:center;border-radius:16px;padding:13px 16px}
+.chips.stack .chip small{font-size:11px;opacity:.7;font-weight:500}
+.link-row{margin-top:10px;font-size:12.5px}
+.link-row a{color:var(--lilac);font-weight:700}
+
+/* contest card */
+.contest{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:linear-gradient(120deg,rgba(255,92,154,.1),rgba(155,123,255,.12));border:1.5px solid rgba(155,123,255,.35)}
+.contest .dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--grad);box-shadow:inset 0 0 0 5px #fff}
+.contest b{display:block;font-size:15px}
+.contest small{color:var(--sub);font-size:12px}
+
+/* photos */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{position:relative;display:block;aspect-ratio:3/4.4;border-radius:18px;border:2px dashed #d7cfe0;background:#faf8fc;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
+.ph:active{transform:scale(.98)}
+.ph input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.ph .ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}
+.ph svg{width:46%;height:auto;opacity:.5}
+.ph .ph-label{font-weight:900;font-size:14px}
+.ph .ph-en{font-family:"Montserrat",sans-serif;font-weight:800;font-size:10px;letter-spacing:.2em;color:var(--lilac)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.ph.has img{display:block}
+.ph.has{border-style:solid;border-color:transparent}
+.ph.has .ph-empty{display:none}
+.ph .badge{position:absolute;left:10px;bottom:10px;display:none;font-size:11px;font-weight:700;color:#fff;background:rgba(22,20,26,.75);padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.ph.has .badge{display:block}
+.ph-loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.8);font-size:12px;font-weight:700}
+.ph.loading .ph-loading{display:flex}
+.rules{margin-top:14px;padding:14px 16px;border-radius:14px;background:#faf8f7;font-size:12.5px;color:var(--sub)}
+.rules li{list-style:none;padding-left:16px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--grad)}
+
+/* agree */
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14px}
+.agree input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:#16141a}
+.policy{font-size:12px;color:var(--sub);background:#faf8f7;border-radius:14px;padding:14px 16px;margin-bottom:14px;max-height:150px;overflow:auto}
+
+/* errors */
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err);background:#fff6f7}
+.field.invalid .ph{border-color:var(--err)}
+.err{display:none;color:var(--err);font-size:12px;font-weight:700;margin-top:6px}
+.field.invalid .err{display:block}
+
+/* submit */
+.submit-wrap{margin-top:26px;text-align:center}
+.submit{position:relative;width:100%;border:0;border-radius:999px;padding:20px;font:inherit;font-weight:900;font-size:17px;letter-spacing:.1em;color:#fff;background:var(--grad);cursor:pointer;box-shadow:0 14px 30px rgba(176,107,255,.35);transition:transform .15s,opacity .2s}
+.submit:active{transform:scale(.98)}
+.submit:disabled{opacity:.6;cursor:wait}
+.submit .en{display:block;font-size:11px;font-weight:700;letter-spacing:.3em;opacity:.85}
+.submit-note{font-size:12px;color:var(--sub);margin-top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* done */
+.done{display:none;min-height:100vh;padding:80px 24px;text-align:center;background:#16141a;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.done.show{display:block}
+.done .title{font-size:clamp(44px,13vw,72px)}
+.done p{margin-top:18px;line-height:1.9;font-size:15px}
+.receipt{display:inline-block;margin-top:28px;padding:16px 26px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.receipt small{display:block;font-size:11px;letter-spacing:.25em;opacity:.7}
+.receipt b{font-family:"Montserrat",sans-serif;font-size:24px;letter-spacing:.06em}
+
+footer{text-align:center;font-size:11px;color:var(--sub);padding:0 16px 40px}
+footer .en{font-weight:700;letter-spacing:.25em}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<div id="formView">
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-inner">
+    <p class="eyebrow en">OFFICIAL ENTRY FORM 2027</p>
+    <h1 class="title">TOHOKU<br>BEAUTY<span class="outline">COLLECTION</span></h1>
+    <p class="hero-ja">東北ビューティーコレクション2027 エントリーフォーム</p>
+    <p class="catch">「私なんて」を、<br><span class="gradtext">「私だから」に変える。</span></p>
+    <div class="tags"><span>所要時間 約5分</span><span>スマホで完結</span><span>写真2枚をアップ</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="notice">
+    エントリー前に<a href="https://tohokubeautycollection.com/boshu.html" target="_blank" rel="noopener">募集要項</a>をご確認ください。ご質問は<a href="#" id="lineLink" target="_blank" rel="noopener">公式LINE</a>からお気軽にどうぞ。
+  </div>
+
+  <form id="entryForm" novalidate>
+    <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <!-- 01 PROFILE -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">01</span><p class="sec-title">PROFILE<small>プロフィール</small></p></div>
+
+      <div class="field" data-req>
+        <label for="name">お名前<span class="req">必須</span></label>
+        <input type="text" id="name" name="name" placeholder="例）東北 花子" autocomplete="name">
+        <p class="err">お名前を入力してください</p>
+      </div>
+      <div class="field" data-req>
+        <label for="kana">ふりがな<span class="req">必須</span></label>
+        <input type="text" id="kana" name="kana" placeholder="例）とうほく はなこ">
+        <p class="err">ふりがなを入力してください</p>
+      </div>
+      <div class="field" data-req data-type="radio" data-name="gender">
+        <p class="label">性別<span class="req">必須</span></p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="gender" value="女性"><span>女性</span></label>
+          <label class="chip"><input type="radio" name="gender" value="男性"><span>男性</span></label>
+        </div>
+        <p class="err">選択してください</p>
+      </div>
+      <div class="row">
+        <div class="field" data-req>
+          <label for="birth">生年月日<span class="req">必須</span></label>
+          <input type="date" id="birth" name="birth" min="1960-01-01" autocomplete="bday">
+          <p class="err">生年月日を選択してください</p>
+        </div>
+        <div class="field">
+          <p class="label">年齢</p>
+          <div class="age-box"><span class="en" id="ageNum">--</span>歳</div>
+          <input type="hidden" id="age" name="age">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field" data-req>
+          <label for="hometown">出身地<span class="req">必須</span></label>
+          <select id="hometown" name="hometown"><option value="">選択</option></select>
+          <p class="err">選択してください</p>
+        </div>
+        <div class="field" data-req>
+          <label for="height">身長<span class="req">必須</span></label>
+          <div class="with-unit"><input type="number" id="height" name="height" inputmode="decimal" min="100" max="220" step="0.1" placeholder="160"><span class="unit">cm</span></div>
+          <p class="err">身長を入力してください</p>
+        </div>
+      </div>
+      <div class="field" data-req>
+        <label for="job">職業<span class="req">必須</span></label>
+        <input type="text" id="job" name="job" placeholder="例）会社員／主婦／学生／自営業 など">
+        <p class="err">職業を入力してください</p>
+      </div>
+    </section>
+
+    <!-- 02 CONTACT -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">02</span><p class="sec-title">CONTACT<small>連絡先</small></p></div>
+
+      <div class="field" data-req>
+        <label for="zip">郵便番号<span class="req">必須</span></label>
+        <div class="zip">
+          <input type="tel" id="zip" name="zip" inputmode="numeric" placeholder="9830852" maxlength="8" autocomplete="postal-code">
+          <button type="button" class="btn-sm" id="zipBtn">住所を自動入力</button>
+        </div>
+        <p class="hint">7桁を入力すると住所が自動で入ります</p>
+        <p class="err">郵便番号を入力してください</p>
+      </div>
+      <div class="field" data-req>
+        <label for="address">現住所<span class="req">必須</span></label>
+        <input type="text" id="address" name="address" placeholder="宮城県仙台市〇〇区〇〇 1-2-3 〇〇マンション101" autocomplete="street-address">
+        <p class="err">現住所を入力してください</p>
+      </div>
+      <div class="field" data-req data-type="tel">
+        <label for="tel">電話番号<span class="req">必須</span></label>
+        <input type="tel" id="tel" name="tel" inputmode="tel" placeholder="090-1234-5678" autocomplete="tel">
+        <p class="err">電話番号を正しく入力してください</p>
+      </div>
+      <div class="field" data-req data-type="email">
+        <label for="email">メールアドレス<span class="req">必須</span></label>
+        <input type="email" id="email" name="email" inputmode="email" placeholder="example@gmail.com" autocomplete="email">
+        <p class="hint">受付完了メールが届きます</p>
+        <p class="err">メールアドレスを正しく入力してください</p>
+      </div>
+      <div class="field" data-req data-type="email2">
+        <label for="email2">メールアドレス（確認）<span class="req">必須</span></label>
+        <input type="email" id="email2" name="email2" inputmode="email" placeholder="もう一度入力" autocomplete="off">
+        <p class="err">上のメールアドレスと一致しません</p>
+      </div>
+      <div class="field">
+        <label for="insta">Instagram<span class="opt">任意</span></label>
+        <input type="text" id="insta" name="insta" placeholder="@your_account">
+      </div>
+    </section>
+
+    <!-- 03 ABOUT -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">03</span><p class="sec-title">ABOUT YOU<small>エントリー内容</small></p></div>
+
+      <div id="guardianWrap">
+        <div class="field" data-req data-type="guardian">
+          <label for="guardian">保護者のお名前<span class="req">必須</span></label>
+          <input type="text" id="guardian" name="guardian" placeholder="例）東北 太郎">
+          <p class="hint">18歳未満の方は、保護者の方が連絡窓口となってください</p>
+          <p class="err">保護者のお名前を入力してください</p>
+        </div>
+      </div>
+      <div class="field" data-req data-type="multi" data-group="motive">
+        <p class="label">エントリーの動機<span class="req">必須</span></p>
+        <div class="chips" id="motiveChips"></div>
+        <p class="hint">複数選択できます</p>
+        <p class="err">1つ以上選択してください</p>
+      </div>
+      <div class="field" data-req>
+        <label for="tshirt">Tシャツサイズ<span class="req">必須</span><button type="button" class="size-btn" id="sizeOpen">サイズ表</button></label>
+        <select id="tshirt" name="tshirt">
+          <option value="">選択</option>
+          <optgroup label="レディース"><option>WM</option><option>WL</option></optgroup>
+          <optgroup label="ユニセックス"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option><option>4XL</option><option>5XL</option></optgroup>
+        </select>
+        <p class="hint">ビューティーキャンプで着用するTシャツのサイズです</p>
+        <p class="err">選択してください</p>
+      </div>
+      <div class="field" data-req data-type="multi" data-group="trigger">
+        <p class="label">東北ビューティーコレクションを知ったきっかけ<span class="req">必須</span></p>
+        <div class="chips" id="triggerChips"></div>
+        <div id="otherWrap"><input type="text" id="triggerOther" placeholder="きっかけを具体的に"></div>
+        <p class="hint">複数選択できます</p>
+        <p class="err">1つ以上選択してください</p>
+      </div>
+      <div class="field" data-req>
+        <label for="pr">自己PR<span class="req">必須</span></label>
+        <textarea id="pr" name="pr" maxlength="400" placeholder="あなたの魅力、挑戦したい理由、ステージで伝えたいことを自由にどうぞ。"></textarea>
+        <p class="counter"><span id="prCount">0</span> / 400</p>
+        <p class="err">自己PRを入力してください</p>
+      </div>
+    </section>
+
+    <!-- 04 PHOTO -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">04</span><p class="sec-title">PHOTO<small>写真アップロード</small></p></div>
+
+      <div class="photos">
+        <div class="field" data-req data-type="photo" data-key="upper" style="margin-bottom:0">
+          <label class="ph" id="ph-upper">
+            <input type="file" accept="image/*" data-photo="upper" aria-label="上半身の写真">
+            <span class="ph-empty">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#16141a" stroke-width="2.2"><circle cx="32" cy="22" r="11"/><path d="M10 60c2-13 11-20 22-20s20 7 22 20"/></svg>
+              <span class="ph-label">上半身</span><span class="ph-en">UPPER BODY</span>
+            </span>
+            <img alt="上半身プレビュー"><span class="badge">上半身 ✓ タップで変更</span>
+            <span class="ph-loading">読み込み中…</span>
+          </label>
+          <p class="err">上半身の写真を選択してください</p>
+        </div>
+        <div class="field" data-req data-type="photo" data-key="full" style="margin-bottom:0">
+          <label class="ph" id="ph-full">
+            <input type="file" accept="image/*" data-photo="full" aria-label="全身の写真">
+            <span class="ph-empty">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#16141a" stroke-width="2.2"><circle cx="32" cy="9" r="6"/><path d="M22 22h20l-3 18h-14z M27 40l-2 21 M37 40l2 21 M22 22l-6 16 M42 22l6 16"/></svg>
+              <span class="ph-label">全身</span><span class="ph-en">FULL BODY</span>
+            </span>
+            <img alt="全身プレビュー"><span class="badge">全身 ✓ タップで変更</span>
+            <span class="ph-loading">読み込み中…</span>
+          </label>
+          <p class="err">全身の写真を選択してください</p>
+        </div>
+      </div>
+      <ul class="rules">
+        <li>最近撮影した、お顔がはっきり分かる写真</li>
+        <li>帽子・サングラス・過度な加工はお控えください</li>
+        <li>スマホで撮影した写真でOK（自動で軽量化されます）</li>
+      </ul>
+      <div style="height:18px"></div>
+    </section>
+
+    <!-- 05 AGREE -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">05</span><p class="sec-title">AGREEMENT<small>確認事項</small></p></div>
+      <div class="policy">
+        ご記入いただいた個人情報および写真は、東北ビューティーコレクションの選考・ご連絡・大会運営の目的にのみ使用し、ご本人の同意なく第三者に提供することはありません。選考結果は登録のメールアドレスまたはお電話にてご連絡いたします。<br><br>ファイナリスト登録費用や返金の取り扱いなどは<a href="https://tohokubeautycollection.com/boshu.html" target="_blank" rel="noopener" style="color:var(--lilac);font-weight:700">募集要項</a>に記載しています。
+      </div>
+      <div class="field" data-req data-type="check">
+        <label class="agree"><input type="checkbox" id="agree" name="agree"><span>上記の内容と募集要項に同意してエントリーします</span></label>
+        <p class="err">同意にチェックしてください</p>
+      </div>
+    </section>
+
+    <div class="submit-wrap">
+      <button type="submit" class="submit" id="submitBtn"><span class="en">SUBMIT</span>エントリーする</button>
+      <p class="submit-note" id="submitNote">送信後、受付完了メールが届きます</p>
+    </div>
+  </form>
+</main>
+
+<dialog class="size" id="sizeDlg" aria-labelledby="sizeTitle">
+  <div class="size-head"><div class="blob s1"></div><div class="blob s2"></div>
+    <div><small>T-SHIRT</small><b id="sizeTitle">SIZE CHART</b><p>サイズ一覧（単位：cm）</p></div>
+    <button type="button" class="size-close" id="sizeClose" aria-label="閉じる">×</button></div>
+  <div class="size-body">
+    <div class="size-fig">
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M34 10 L18 16 L6 34 L18 40 L24 32 L24 92 L76 92 L76 32 L82 40 L94 34 L82 16 L66 10 Q50 20 34 10 Z" fill="#fff" stroke="#16141a" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M34 12 L66 12" stroke="#ff5c9a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M26 46 L74 46" stroke="#9b7bff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M86 14 L86 92" stroke="#6f8bff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <ul><li><i style="background:#ff5c9a"></i>肩幅：肩の縫い目から縫い目まで</li><li><i style="background:#9b7bff"></i>身幅：脇下の横幅</li><li><i style="background:#6f8bff"></i>着丈：肩の一番高い所から裾まで</li></ul>
+    </div>
+    <p class="size-group">LADIES<span>レディース</span></p>
+    <table class="size-table"><thead><tr><th style="text-align:left;padding-left:16px">SIZE</th><th>肩幅</th><th>身幅</th><th>着丈</th></tr></thead><tbody><tr data-size="WM"><td>WM</td><td>36</td><td>43</td><td>61</td></tr><tr data-size="WL"><td>WL</td><td>38</td><td>46</td><td>64</td></tr></tbody></table>
+    <p class="size-group">UNISEX<span>ユニセックス</span></p>
+    <table class="size-table"><thead><tr><th style="text-align:left;padding-left:16px">SIZE</th><th>肩幅</th><th>身幅</th><th>着丈</th></tr></thead><tbody><tr data-size="XS"><td>XS</td><td>41</td><td>46</td><td>63</td></tr><tr data-size="S"><td>S</td><td>44</td><td>49</td><td>66</td></tr><tr data-size="M"><td>M</td><td>47</td><td>52</td><td>70</td></tr><tr data-size="L"><td>L</td><td>50</td><td>55</td><td>74</td></tr><tr data-size="XL"><td>XL</td><td>53</td><td>58</td><td>78</td></tr><tr data-size="XXL"><td>XXL</td><td>56</td><td>61</td><td>82</td></tr><tr data-size="XXXL"><td>XXXL</td><td>59</td><td>64</td><td>84</td></tr><tr data-size="4XL"><td>4XL</td><td>62</td><td>67</td><td>84</td></tr><tr data-size="5XL"><td>5XL</td><td>65</td><td>70</td><td>84</td></tr></tbody></table>
+    <p class="size-note"><b>サイズをタップすると、そのまま選択できます。</b><br>迷ったときは、普段お召しのサイズか、ひとつ大きめがおすすめです。</p>
+  </div>
+</dialog>
+
+<footer><p class="en">TOHOKU BEAUTY COLLECTION</p><p>東北ビューティーコレクション実行委員会</p></footer>
+</div>
+
+<!-- DONE -->
+<section class="done" id="doneView">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <p class="eyebrow en">ENTRY COMPLETED</p>
+  <h2 class="title" style="margin-top:14px"><span class="grad">THANK</span><span class="outline">YOU!</span></h2>
+  <p>エントリーを受け付けました。<br>ご登録のメールアドレスに<br>受付完了メールをお送りしています。</p>
+  <div class="receipt"><small>受付番号</small><b id="receiptNo">-</b></div>
+  <p style="font-size:13px;opacity:.75">書類選考の結果は、実行委員会より<br>順次ご連絡いたします。</p>
+</section>
+
+<script>
+/* ===== 設定 ===== */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxrzKrJqC8RczY3t9L_kaHaaPcMwxVz-aa_x3FMWHOT7a5UGcxcUWjR9jm5SNCVNxk-2g/exec";                              // ← GASのウェブアプリURL（…/exec）を貼り付け
+const LINE_URL = "https://lin.ee/vPAXn58";       // 東北ビューティーコレクション公式LINE
+/* ================= */
+
+document.getElementById('lineLink').href = LINE_URL;
+
+const PREFS = ["宮城県","北海道","青森県","岩手県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県","海外"];
+const hs = document.getElementById('hometown');
+PREFS.forEach(p => hs.add(new Option(p, p)));
+
+const TRIGGERS = ["Instagram","TikTok","LINE","YouTube","Facebook","友人・知人の紹介","出場者・OGからの紹介","大会を観覧した","Web検索","チラシ・ポスター","テレビ・新聞","その他"];
+const MOTIVES = ["自分を表現したい","自分に自信をつけたい","新しいことに挑戦したい","美しさを磨きたい","仲間をつくりたい","誰かの勇気になりたい","地域を盛り上げたい"];
+function buildChips(boxId, list){
+  const box = document.getElementById(boxId);
+  list.forEach(t => {
+    const l = document.createElement('label'); l.className = 'chip';
+    l.innerHTML = `<input type="checkbox" value="${t}"><span>${t}</span>`;
+    box.appendChild(l);
+  });
+  return box;
+}
+const chipBox = buildChips('triggerChips', TRIGGERS);
+const motiveBox = buildChips('motiveChips', MOTIVES);
+
+/* 18歳未満なら保護者欄を表示 */
+function isKids(){ const a = document.getElementById('age').value; return a !== '' && Number(a) < 18; }
+function toggleGuardian(){ document.getElementById('guardianWrap').style.display = isKids() ? 'block' : 'none'; }
+function radioVal(n){ const c = document.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
+chipBox.addEventListener('change', () => {
+  const other = chipBox.querySelector('input[value="その他"]').checked;
+  document.getElementById('otherWrap').style.display = other ? 'block' : 'none';
+  update();
+});
+
+/* 年齢 */
+const birth = document.getElementById('birth');
+birth.max = new Date().toISOString().slice(0,10);
+birth.addEventListener('change', () => {
+  const v = birth.value; let a = '';
+  if (v) {
+    const b = new Date(v + 'T00:00:00'), n = new Date();
+    a = n.getFullYear() - b.getFullYear();
+    if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--;
+  }
+  document.getElementById('age').value = a;
+  document.getElementById('ageNum').textContent = a === '' ? '--' : a;
+  toggleGuardian(); update();
+});
+
+/* 郵便番号 */
+const zip = document.getElementById('zip');
+async function fillZip(){
+  const z = zip.value.replace(/[^0-9]/g,'');
+  if (z.length !== 7) return;
+  try{
+    const r = await fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + z);
+    const j = await r.json();
+    if (j.results && j.results[0]) {
+      const x = j.results[0];
+      const ad = document.getElementById('address');
+      ad.value = x.address1 + x.address2 + x.address3;
+      ad.focus(); update();
+    }
+  }catch(e){}
+}
+zip.addEventListener('input', () => { if (zip.value.replace(/[^0-9]/g,'').length === 7) fillZip(); });
+document.getElementById('zipBtn').addEventListener('click', fillZip);
+
+/* サイズ表 */
+const sizeDlg = document.getElementById('sizeDlg');
+const tshirt = document.getElementById('tshirt');
+function markSize(){ sizeDlg.querySelectorAll('tr[data-size]').forEach(tr => tr.classList.toggle('on', tr.dataset.size === tshirt.value)); }
+document.getElementById('sizeOpen').addEventListener('click', e => { e.preventDefault(); markSize(); sizeDlg.showModal(); });
+sizeDlg.querySelectorAll('tr[data-size]').forEach(tr => tr.addEventListener('click', () => {
+  tshirt.value = tr.dataset.size; markSize(); update();
+  setTimeout(() => sizeDlg.close(), 220);
+}));
+document.getElementById('sizeClose').addEventListener('click', () => sizeDlg.close());
+sizeDlg.addEventListener('click', e => { if (e.target === sizeDlg) sizeDlg.close(); });
+
+/* 自己PR カウンター */
+const pr = document.getElementById('pr');
+pr.addEventListener('input', () => document.getElementById('prCount').textContent = pr.value.length);
+
+/* 写真 */
+const photos = { upper: '', full: '' };
+async function resizeImage(file, max = 1600){
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+document.querySelectorAll('[data-photo]').forEach(inp => {
+  inp.addEventListener('change', async () => {
+    const f = inp.files[0]; if (!f) return;
+    const key = inp.dataset.photo, box = document.getElementById('ph-' + key);
+    box.classList.add('loading');
+    try{
+      const data = await resizeImage(f);
+      photos[key] = data;
+      box.querySelector('img').src = data;
+      box.classList.add('has');
+    }catch(e){
+      alert('この画像は読み込めませんでした。別の写真（JPEG/PNG）をお試しください。');
+    }
+    box.classList.remove('loading'); update();
+  });
+});
+
+/* バリデーション */
+const form = document.getElementById('entryForm');
+function checkField(f){
+  const t = f.dataset.type; let ok = true;
+  if (t === 'multi') ok = !!document.getElementById(f.dataset.group + 'Chips').querySelector('input:checked');
+  else if (t === 'radio') ok = !!radioVal(f.dataset.name);
+  else if (t === 'guardian') ok = !isKids() || document.getElementById('guardian').value.trim() !== '';
+  else if (t === 'photo') ok = !!photos[f.dataset.key];
+  else if (t === 'check') ok = f.querySelector('input').checked;
+  else {
+    const el = f.querySelector('input,select,textarea'); const v = el.value.trim();
+    ok = v !== '';
+    if (ok && t === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (ok && t === 'email2') ok = v === document.getElementById('email').value.trim();
+    if (ok && t === 'tel') ok = v.replace(/[^0-9]/g,'').length >= 10;
+  }
+  return ok;
+}
+function update(){
+  const fs = [...form.querySelectorAll('[data-req]')];
+  const done = fs.filter(checkField).length;
+  document.getElementById('bar').style.width = (done / fs.length * 100) + '%';
+  fs.forEach(f => { if (f.classList.contains('invalid') && checkField(f)) f.classList.remove('invalid'); });
+}
+form.addEventListener('input', update);
+form.addEventListener('change', update);
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fs = [...form.querySelectorAll('[data-req]')];
+  let first = null;
+  fs.forEach(f => { const ok = checkField(f); f.classList.toggle('invalid', !ok); if (!ok && !first) first = f; });
+  if (first) { first.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+
+  const g = id => document.getElementById(id).value.trim();
+  let triggers = [...chipBox.querySelectorAll('input:checked')].map(i => i.value);
+  const other = g('triggerOther');
+  if (triggers.includes('その他') && other) triggers = triggers.map(t => t === 'その他' ? 'その他（' + other + '）' : t);
+
+  const payload = {
+    website: form.website.value,
+    name: g('name'), kana: g('kana'), gender: radioVal('gender'), birth: g('birth'), age: g('age'),
+    hometown: g('hometown'), job: g('job'), height: g('height'),
+    guardian: isKids() ? g('guardian') : '',
+    motive: [...motiveBox.querySelectorAll('input:checked')].map(i => i.value).join('、'),
+    tshirt: g('tshirt'),
+    trigger: triggers.join('、'),
+    zip: g('zip'), address: g('address'), tel: g('tel'), email: g('email'), insta: g('insta'),
+    pr: g('pr'),
+    photoUpper: photos.upper, photoFull: photos.full
+  };
+
+  const btn = document.getElementById('submitBtn'), note = document.getElementById('submitNote');
+  btn.disabled = true; btn.innerHTML = '<span class="en">SENDING</span>送信中…'; note.textContent = '写真を送信しています。画面を閉じずにお待ちください';
+
+  try{
+    let id = 'DEMO-0000';
+    if (GAS_URL) {
+      const r = await fetch(GAS_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'error');
+      id = j.id;
+    }
+    document.getElementById('receiptNo').textContent = id;
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('doneView').classList.add('show');
+    window.scrollTo(0,0);
+  }catch(err){
+    btn.disabled = false; btn.innerHTML = '<span class="en">SUBMIT</span>エントリーする';
+    note.textContent = '送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。';
+    note.style.color = 'var(--err)';
+  }
+});
+</script>
+</body>
+</html>
