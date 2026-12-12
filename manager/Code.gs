@@ -1,14 +1,15 @@
 /**
  * 東北ビューティーコレクション マネージャー登録 受付
- * スプレッドシート「東北ビューティーコレクション_マネージャー登録管理」に貼り付けて使います。
+ * スプレッドシート「TBC2027_マネージャー登録管理」（SHEET_ID）に書き込みます。単独のApps Scriptプロジェクトとして動きます。
  *
- * 1. スプレッドシートを新規作成 → 拡張機能 → Apps Script → このコードを貼り付けて保存
+ * 1. Apps Script（script.google.com）の新規プロジェクトにこのコードを貼り付けて保存
  * 2. 関数「setup」を一度実行（シート見出しを作成、権限を承認）
  * 3. デプロイ → 新しいデプロイ → 種類「ウェブアプリ」
  *    実行ユーザー：自分／アクセスできるユーザー：全員 → デプロイ
  * 4. 表示されたURL（…/exec）を manager/index.html の GAS_URL に貼り付け
  */
 
+const SHEET_ID = '13IFlixKE2_c_bCox0wTEUnweA0v_D1T4lsNB09W-Znk';   // TBC2027_マネージャー登録管理
 const SHEET_NAME = 'マネージャー登録';
 const ID_PREFIX = 'TBC-MG-';
 const ORG_NAME = '東北ビューティーコレクション実行委員会';
@@ -39,7 +40,7 @@ const HEADERS = [
 ];
 
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   let sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
     .setFontWeight('bold').setBackground('#ff3d82').setFontColor('#ffffff');
@@ -54,7 +55,7 @@ function doPost(e) {
     if (d.website) return json_({ ok: true, id: '-' });   // スパム対策
     if (!d.name || !d.email) return json_({ ok: false, error: 'missing' });
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName(SHEET_NAME) || (setup(), ss.getSheetByName(SHEET_NAME));
     const no = Math.max(sh.getLastRow(), 1);              // 1件目 = 001
     const id = ID_PREFIX + ('00' + no).slice(-3);
@@ -115,10 +116,16 @@ function sendMails_(id, d, planName, fee, detail) {
     subject: '【マネージャー登録】' + id + ' ' + d.name + ' 様',
     body: '新しいマネージャー登録がありました。\n\n' + id + '\n' + d.name + '（' + d.kana + '）\n出場歴：' + d.history +
           '\n活動：' + d.role + '\n区分：' + planName + '／登録費 ' + (fee ? yen_(fee) + '（' + (d.payment || '') + '）' : '免除') + '\n\n関わりたい理由：\n' + d.motive + '\n\n' +
-          SpreadsheetApp.getActiveSpreadsheet().getUrl()
+          SpreadsheetApp.openById(SHEET_ID).getUrl()
   });
 }
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// 権限の承認用（メール送信・スプレッドシート）。一度実行すれば以後は不要
+function authorize() {
+  Logger.log('メール残数: ' + MailApp.getRemainingDailyQuota());
+  Logger.log(SpreadsheetApp.openById(SHEET_ID).getName());
 }
