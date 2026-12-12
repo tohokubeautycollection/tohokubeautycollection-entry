@@ -2,3 +2,5 @@
 /instructor  https://tohokubeautycollection-instructor.netlify.app/  301!
 /bc-instructor/*  https://tohokubeautycollection-instructor.netlify.app/  301!
 /bc-instructor  https://tohokubeautycollection-instructor.netlify.app/  301!
+/manager/*  https://tohokubeautycollection-manager.netlify.app/  301!
+/manager  https://tohokubeautycollection-manager.netlify.app/  301!

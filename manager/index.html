@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>東北ビューティーコレクション マネージャー登録</title>
+<meta name="description" content="東北ビューティーコレクション実行委員会 マネージャー登録フォーム">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf3f6; --ink:#25141c; --sub:#7a6670; --line:#f0dfe6; --card:#ffffff;
+  --rose:#ff3d82; --blush:#ff8fbd; --coral:#ff9a86; --pearl:#ffe1ea;
+  --grad:linear-gradient(120deg,#ff2e78 0%,#ff6fa8 50%,#ffa48c 100%);
+  --err:#d6283f; --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px;
+  overflow-x:hidden;
+}
+.en{font-family:"Montserrat",sans-serif;letter-spacing:.08em}
+
+/* progress */
+.progress{position:sticky;top:0;z-index:50;height:4px;background:rgba(0,0,0,.06)}
+.progress span{display:block;height:100%;width:0;background:var(--grad);transition:width .35s ease}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 20px 56px;background:#2a0f1d;color:#fff;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.7;z-index:-1}
+.b1{width:300px;height:300px;background:var(--rose);top:-90px;right:-80px}
+.b2{width:260px;height:260px;background:var(--blush);bottom:-110px;left:-70px}
+.b3{width:170px;height:170px;background:var(--coral);top:40%;left:55%;opacity:.45}
+.hero-inner{max-width:640px;margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.3em;color:rgba(255,255,255,.78)}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+.title{margin-top:14px;font-family:"Montserrat",sans-serif;font-weight:800;font-style:italic;line-height:.95;font-size:clamp(40px,11.5vw,80px);letter-spacing:-.02em}
+.title .outline{display:block;color:transparent;-webkit-text-stroke:1.5px #fff}
+.title .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-ja{margin-top:18px;font-weight:700;font-size:15px;letter-spacing:.12em}
+.catch{margin-top:20px;font-size:clamp(20px,5.6vw,26px);font-weight:900;line-height:1.5}
+.gradtext{background:linear-gradient(120deg,#ff8fbd,#ffb3cf 55%,#ffc2a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(6px)}
+
+main{max-width:640px;margin:0 auto;padding:0 16px 80px}
+.notice{margin:-26px 0 28px;position:relative;z-index:2;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(42,15,29,.08);font-size:13.5px;color:var(--sub)}
+.notice b{color:var(--ink)}
+.notice a{color:var(--rose);font-weight:700}
+
+/* section */
+.sec{background:var(--card);border-radius:var(--radius);padding:26px 20px 8px;margin-bottom:18px;box-shadow:0 2px 0 rgba(0,0,0,.02),0 12px 32px rgba(42,15,29,.05)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.sec-no{font-family:"Montserrat",sans-serif;font-weight:800;font-style:italic;font-size:30px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-title{font-family:"Montserrat",sans-serif;font-weight:800;font-size:13px;letter-spacing:.22em}
+.sec-title small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:12px;letter-spacing:.05em;color:var(--sub)}
+
+.field{margin-bottom:20px}
+.field>label,.field>.label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}
+.req,.opt{flex:none;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.05em}
+.req{background:var(--ink);color:#fff}
+.opt{background:#f6e9ee;color:var(--sub)}
+.hint{font-size:12px;color:var(--sub);margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:380px){.row{grid-template-columns:1fr}}
+
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fdf8fa;
+  border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none;min-height:50px
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2325141c' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);background:#fff;box-shadow:0 0 0 4px rgba(255,61,130,.15)}
+input::placeholder,textarea::placeholder{color:#c2aeb7}
+textarea{min-height:140px;resize:vertical}
+textarea.short{min-height:100px}
+.zip{display:grid;grid-template-columns:1fr auto;gap:10px}
+.btn-sm{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:14px;padding:0 16px;background:#2a0f1d;color:#fff;cursor:pointer;white-space:nowrap}
+.counter{text-align:right;font-family:"Montserrat",sans-serif;font-size:12px;color:var(--sub);margin-top:6px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;background:#fff;user-select:none}
+.chip input:checked+span{background:#2a0f1d;color:#fff;border-color:#2a0f1d}
+.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(255,61,130,.25)}
+.chips.stack{flex-direction:column;align-items:stretch}
+.chips.stack .chip span{display:flex;justify-content:space-between;align-items:center;border-radius:16px;padding:13px 16px}
+.chips.stack .chip span span{display:block;padding:0;border:0;background:none;border-radius:0}
+.chips.stack .chip small{font-size:11px;opacity:.7;font-weight:500;white-space:nowrap;flex:none;margin-left:12px}
+.rule-card{margin-bottom:10px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(255,61,130,.1),rgba(255,154,134,.14));border:1.5px solid rgba(255,61,130,.3);font-size:15px}
+.rule-card b{font-size:17px}
+.rule-card small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.sub-wrap{margin-top:10px;display:none}
+
+/* photos */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{position:relative;display:block;aspect-ratio:3/4;border-radius:18px;border:2px dashed #efc6d6;background:#fff6f9;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
+.ph:active{transform:scale(.98)}
+.ph input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.ph .ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}
+.ph svg{width:46%;height:auto;opacity:.5}
+.ph .ph-label{font-weight:900;font-size:14px}
+.ph .ph-en{font-family:"Montserrat",sans-serif;font-weight:800;font-size:10px;letter-spacing:.2em;color:var(--rose)}
+.ph .ph-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+.ph .ph-tag.req{background:var(--ink);color:#fff}
+.ph .ph-tag.opt{background:#f6e9ee;color:var(--sub)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.ph.has img{display:block}
+.ph.has{border-style:solid;border-color:transparent}
+.ph.has .ph-empty{display:none}
+.ph .badge{position:absolute;left:10px;bottom:10px;display:none;font-size:11px;font-weight:700;color:#fff;background:rgba(42,15,29,.78);padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+.ph.has .badge{display:block}
+.ph-loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.8);font-size:12px;font-weight:700}
+.ph.loading .ph-loading{display:flex}
+.rules{margin-top:14px;padding:14px 16px;border-radius:14px;background:#fcf4f7;font-size:12.5px;color:var(--sub)}
+.rules li{list-style:none;padding-left:16px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--grad)}
+
+/* agree */
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14px}
+.agree input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:#2a0f1d}
+.policy{font-size:12px;color:var(--sub);background:#fcf4f7;border-radius:14px;padding:14px 16px;margin-bottom:14px;max-height:280px;overflow:auto}
+.policy-h{margin:14px 0 4px;font-size:13px;font-weight:900;color:var(--ink)}
+.policy ol{margin:6px 0 0 1.4em}
+.policy ol li{margin-bottom:4px}
+
+/* errors */
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err);background:#fff6f7}
+.field.invalid .ph{border-color:var(--err)}
+.err{display:none;color:var(--err);font-size:12px;font-weight:700;margin-top:6px}
+.field.invalid .err{display:block}
+
+/* submit */
+.submit-wrap{margin-top:26px;text-align:center}
+.submit{position:relative;width:100%;border:0;border-radius:999px;padding:20px;font:inherit;font-weight:900;font-size:17px;letter-spacing:.1em;color:#fff;background:var(--grad);cursor:pointer;box-shadow:0 14px 30px rgba(255,61,130,.32);transition:transform .15s,opacity .2s}
+.submit:active{transform:scale(.98)}
+.submit:disabled{opacity:.6;cursor:wait}
+.submit .en{display:block;font-size:11px;font-weight:700;letter-spacing:.3em;opacity:.9}
+.submit-note{font-size:12px;color:var(--sub);margin-top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* done */
+.done{display:none;min-height:100vh;padding:80px 24px;text-align:center;background:#2a0f1d;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.done.show{display:block}
+.done .title{font-size:clamp(44px,13vw,72px)}
+.done p{margin-top:18px;line-height:1.9;font-size:15px}
+.receipt{display:inline-block;margin-top:28px;padding:16px 26px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.receipt small{display:block;font-size:11px;letter-spacing:.25em;opacity:.7}
+.pay{display:block;max-width:360px;margin:26px auto 0;padding:18px 20px;border-radius:999px;background:var(--grad);color:#fff;text-decoration:none;font-weight:900;font-size:17px;letter-spacing:.08em;box-shadow:0 14px 30px rgba(255,61,130,.4)}
+.pay .en{display:block;font-size:11px;font-weight:700;letter-spacing:.3em;opacity:.9}
+.pay-note{font-size:12px;opacity:.75;margin-top:10px!important}
+.fee{margin:0 0 18px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(255,61,130,.1),rgba(255,154,134,.14));border:1.5px solid rgba(255,61,130,.3);font-size:14px}
+.fee b{font-size:18px}
+.fee small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.receipt b{font-family:"Montserrat",sans-serif;font-size:24px;letter-spacing:.06em}
+
+/* payment */
+.bank-check{margin-top:4px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.bank-box{max-width:420px;margin:26px auto 0;padding:20px 20px 16px;border-radius:20px;background:#fff;color:var(--ink);text-align:left}
+.bank-ttl{margin:0!important;font-size:15px!important;font-weight:900;line-height:1.6!important;text-align:center}
+.bank-ttl .en{font-size:20px;letter-spacing:.02em}
+.bank-box dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin-top:16px;padding:16px;border-radius:14px;background:#fcf1f5}
+.bank-box dt{font-size:12px;color:var(--sub);font-weight:700;padding-top:2px}
+.bank-box dd{font-size:16px;font-weight:900;word-break:break-all}
+.bank-box ul{margin-top:12px;padding-left:1.2em;font-size:13px;color:var(--sub);line-height:1.8}
+.bank-mail{margin-top:10px!important;font-size:12px!important;color:var(--sub);text-align:center}
+footer{text-align:center;font-size:11px;color:var(--sub);padding:0 16px 40px}
+footer .en{font-weight:700;letter-spacing:.25em}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<div id="formView">
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-inner">
+    <p class="eyebrow en">MANAGER REGISTRATION</p>
+    <h1 class="title">TOHOKU<br>BEAUTY<span class="outline">COLLECTION</span></h1>
+    <p class="hero-ja">東北ビューティーコレクション<br>マネージャー登録フォーム</p>
+    <p class="catch">あの日のステージを、<br><span class="gradtext">次の「私だから」へつなぐ。</span></p>
+    <div class="tags"><span>所要時間 約3分</span><span>スマホで完結</span><span>登録費は区分ごと</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="notice">
+    東北ビューティーコレクション実行委員会の<b>マネージャー</b>として、大会やビューティーキャンプ、通年の社会貢献イベントの運営に関わっていただく方の登録フォームです（面接を経た方にお送りしています）。ご登録内容をもとに、実行委員会から活動内容についてご連絡いたします。<b>登録費は区分により異なります（0円〜12,100円）。</b>フォーム送信後に表示される決済ページからお支払いください。<b>登録内容は後日変更できます。</b>ご質問は<a href="#" id="lineLink" target="_blank" rel="noopener">公式LINE</a>からどうぞ。
+  </div>
+
+  <form id="entryForm" novalidate>
+    <div class="hp" aria-hidden="true"><label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <!-- 01 PROFILE -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">01</span><p class="sec-title">PROFILE<small>プロフィール</small></p></div>
+
+      <div class="field" data-req>
+        <label for="name">お名前<span class="req">必須</span></label>
+        <input type="text" id="name" name="name" placeholder="例）東北 花子" autocomplete="name">
+        <p class="err">お名前を入力してください</p>
+      </div>
+      <div class="field" data-req>
+        <label for="kana">ふりがな<span class="req">必須</span></label>
+        <input type="text" id="kana" name="kana" placeholder="例）とうほく はなこ">
+        <p class="err">ふりがなを入力してください</p>
+      </div>
+      <div class="field">
+        <label for="nickname">呼ばれたい名前・ニックネーム<span class="opt">任意</span></label>
+        <input type="text" id="nickname" name="nickname" placeholder="例）はなちゃん">
+        <p class="hint">ファイナリストや委員の間で呼ばれたいお名前があればご記入ください</p>
+      </div>
+      <div class="field">
+        <label for="job">ご職業・所属<span class="opt">任意</span></label>
+        <input type="text" id="job" name="job" placeholder="例）会社員／〇〇サロン経営 など">
+      </div>
+      <div class="field" data-req data-type="multi" data-group="history">
+        <p class="label">東北ビューティーコレクションの出場歴<span class="req">必須</span></p>
+        <div class="chips" id="historyChips"></div>
+        <p class="hint">複数回出場された方は、すべて選択してください</p>
+        <p class="err">1つ以上選択してください</p>
+      </div>
+      <div class="field">
+        <label for="award">出場部門・受賞歴<span class="opt">任意</span></label>
+        <input type="text" id="award" name="award" placeholder="例）2025 総合グランプリ／2024 エメラルド部門 ファイナリスト">
+      </div>
+    </section>
+
+    <!-- 02 CONTACT -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">02</span><p class="sec-title">CONTACT<small>連絡先</small></p></div>
+
+      <div class="field" data-req>
+        <label for="zip">郵便番号<span class="req">必須</span></label>
+        <div class="zip">
+          <input type="tel" id="zip" name="zip" inputmode="numeric" placeholder="9830852" maxlength="8" autocomplete="postal-code">
+          <button type="button" class="btn-sm" id="zipBtn">住所を自動入力</button>
+        </div>
+        <p class="hint">7桁を入力すると住所が自動で入ります</p>
+        <p class="err">郵便番号を入力してください</p>
+      </div>
+      <div class="field" data-req>
+        <label for="address">住所<span class="req">必須</span></label>
+        <input type="text" id="address" name="address" placeholder="宮城県仙台市〇〇区〇〇 1-2-3" autocomplete="street-address">
+        <p class="hint">資料・グッズ等の送付に使用します</p>
+        <p class="err">住所を入力してください</p>
+      </div>
+      <div class="field" data-req data-type="tel">
+        <label for="tel">電話番号<span class="req">必須</span></label>
+        <input type="tel" id="tel" name="tel" inputmode="tel" placeholder="090-1234-5678" autocomplete="tel">
+        <p class="err">電話番号を正しく入力してください</p>
+      </div>
+      <div class="field" data-req data-type="email">
+        <label for="email">メールアドレス<span class="req">必須</span></label>
+        <input type="email" id="email" name="email" inputmode="email" placeholder="example@gmail.com" autocomplete="email">
+        <p class="hint">登録完了メールが届きます</p>
+        <p class="err">メールアドレスを正しく入力してください</p>
+      </div>
+      <div class="field" data-req data-type="email2">
+        <label for="email2">メールアドレス（確認）<span class="req">必須</span></label>
+        <input type="email" id="email2" name="email2" inputmode="email" placeholder="もう一度入力" autocomplete="off">
+        <p class="err">上のメールアドレスと一致しません</p>
+      </div>
+      <div class="field">
+        <label for="lineName">LINEの表示名<span class="opt">任意</span></label>
+        <input type="text" id="lineName" name="lineName" placeholder="例）Hanako">
+        <p class="hint">マネージャー用グループへのご招待に使用します</p>
+      </div>
+      <div class="field">
+        <label for="insta">Instagram<span class="opt">任意</span></label>
+        <input type="text" id="insta" name="insta" placeholder="@your_account">
+      </div>
+    </section>
+
+    <!-- 03 SUPPORT -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">03</span><p class="sec-title">SUPPORT<small>活動について</small></p></div>
+
+      <div class="field" data-req data-type="multi" data-group="role">
+        <p class="label">関わってみたい活動<span class="req">必須</span></p>
+        <div class="chips" id="roleChips"></div>
+        <p class="hint">複数選択できます</p>
+        <p class="err">1つ以上選択してください</p>
+      </div>
+      <div class="field">
+        <label for="skill">得意なこと・活かせる経験<span class="opt">任意</span></label>
+        <textarea class="short" id="skill" name="skill" maxlength="300" placeholder="例）写真撮影、Canvaでのデザイン、司会、接客、ヘアメイク、事務作業 など"></textarea>
+        <p class="counter"><span id="skillCount">0</span> / 300</p>
+      </div>
+      <div class="field" data-req>
+        <label for="motive">マネージャーとして関わりたい理由<span class="req">必須</span></label>
+        <textarea id="motive" name="motive" maxlength="400" placeholder="出場して感じたこと、後輩ファイナリストに伝えたいこと、挑戦してみたいことなどをご記入ください。"></textarea>
+        <p class="counter"><span id="motiveCount">0</span> / 400</p>
+        <p class="err">理由を入力してください</p>
+      </div>
+      <div class="field">
+        <label for="intro">紹介文<span class="opt">任意</span></label>
+        <textarea class="short" id="intro" name="intro" maxlength="120" placeholder="公式サイトの実行委員会ページ・SNSでのご紹介に使える短い紹介文（120字以内）"></textarea>
+        <p class="counter"><span id="introCount">0</span> / 120</p>
+      </div>
+      <div class="field">
+        <label for="message">実行委員会へのメッセージ・ご要望<span class="opt">任意</span></label>
+        <textarea class="short" id="message" name="message" maxlength="400" placeholder="ご質問、活動にあたってのご相談などがあればご記入ください。"></textarea>
+      </div>
+    </section>
+
+    <!-- 04 FEE -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">04</span><p class="sec-title">FEE<small>登録区分・登録費</small></p></div>
+
+      <div class="field" data-req data-type="plan">
+        <p class="label">登録区分<span class="req">必須</span></p>
+        <div class="chips stack">
+          <label class="chip"><input type="radio" name="plan" value="1"><span><span>TBC未出場<br>初めてのマネージャー</span><small>12,100円</small></span></label>
+          <label class="chip"><input type="radio" name="plan" value="2"><span><span>TBCファイナリスト<br>初めてのマネージャー</span><small>8,800円</small></span></label>
+          <label class="chip"><input type="radio" name="plan" value="3"><span><span>TBCファイナリスト<br>2回目以降のマネージャー</span><small>免除</small></span></label>
+        </div>
+        <p class="err" id="planErr">登録区分を選択してください</p>
+      </div>
+      <div class="field sub-wrap" id="shirtWrap" data-req data-type="shirt">
+        <label for="shirt">Tシャツのサイズ<span class="req">必須</span></label>
+        <select id="shirt" name="shirt">
+          <option value="">選択</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option>
+        </select>
+        <p class="err">サイズを選択してください</p>
+      </div>
+      <div class="field sub-wrap" id="cardWrap" data-req data-type="card">
+        <p class="label">名刺の作成<span class="req">必須</span></p>
+        <div class="chips stack">
+          <label class="chip"><input type="radio" name="card" value="必要"><span>名刺が必要<small>3,300円</small></span></label>
+          <label class="chip"><input type="radio" name="card" value="不要"><span>名刺は不要<small>0円</small></span></label>
+        </div>
+        <p class="err">選択してください</p>
+      </div>
+      <div class="fee" id="feeBox" style="display:none"></div>
+      <div id="payWrap" style="display:none">
+        <label class="agree bank-check"><input type="checkbox" id="bank"><span>銀行振込で支払う</span></label>
+        <ul class="rules" id="payCardNote">
+          <li>クレジットカードでのお支払いは、Stripeの決済ページ（別画面）で行います</li>
+          <li>決済ボタンは、登録完了画面と登録完了メールでご案内します</li>
+        </ul>
+        <ul class="rules" id="bankNote" style="display:none">
+          <li>振込先は、登録完了画面と登録完了メールでご案内します</li>
+        </ul>
+        <div style="height:18px"></div>
+      </div>
+    </section>
+
+    <!-- 05 AGREE -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">05</span><p class="sec-title">AGREEMENT<small>確認事項</small></p></div>
+      <div class="policy">
+        ご記入いただいた個人情報は、東北ビューティーコレクション実行委員会からのご連絡、大会・イベントの運営等の目的にのみ使用し、ご本人の同意なく第三者に提供することはありません。<br><br>
+        お名前・紹介文は、下記で「掲載OK」を選択された場合に限り、公式サイト・公式SNS・チラシ等のご紹介に使用します。<br><br>
+        本フォームは、面接を経た方にお送りしています。ご登録をもって、東北ビューティーコレクション実行委員会のマネージャーとなります。担当していただく活動内容は、実行委員会より個別にご相談のうえ決定します。<br><br>
+        登録費は、選択された登録区分に応じた金額を、クレジットカード（Stripe）または銀行振込でお支払いください。登録区分が実際と異なる場合は、実行委員会より差額等をご案内します。<br><br>
+        登録内容は後日変更できます。登録完了メールへの返信または公式LINEからお申し付けください。
+        <p class="policy-h">守秘義務・禁止事項</p>
+        マネージャーは、活動期間中および活動終了後において、次の行為を行わないものとします。
+        <ol>
+          <li>東北ビューティーコレクション実行委員会（以下「本会」）、出場者、講師、協賛企業その他の関係者を誹謗中傷し、または名誉・信用を傷つける言動（SNS、口頭、書面などの方法を問いません）</li>
+          <li>活動を通じて知り得た出場者・関係者の個人情報、審査・運営に関する非公開情報を、本会の承諾なく第三者に開示し、または活動以外の目的に使用すること</li>
+          <li>出場者や関係者に対する、本会の承諾のない勧誘・営業・金銭の貸し借り</li>
+          <li>その他、法令または公序良俗に反する行為、大会の運営を妨げる行為</li>
+        </ol>
+        <p class="policy-h">登録の解除・損害賠償</p>
+        マネージャーが前項の禁止事項に該当する行為を行ったことが、本会による事実確認により認められた場合、本会は事前の通知なく直ちにマネージャー登録を解除します。この場合、本会はマネージャーに対し、当該行為により本会に生じた損害（信用の毀損を含みます）の賠償を請求することがあります。
+      </div>
+      <div class="field" data-req data-type="radio" data-name="publish">
+        <p class="label">公式サイト・SNSへの掲載<span class="req">必須</span></p>
+        <div class="chips stack">
+          <label class="chip"><input type="radio" name="publish" value="掲載OK"><span>掲載OK<small>名前・紹介文を掲載</small></span></label>
+          <label class="chip"><input type="radio" name="publish" value="掲載NG"><span>掲載しないでほしい<small>委員内のみで共有</small></span></label>
+        </div>
+        <p class="err">選択してください</p>
+      </div>
+      <div class="field" data-req data-type="check">
+        <label class="agree"><input type="checkbox" id="agree" name="agree"><span>上記の確認事項と登録費に同意してマネージャー登録します</span></label>
+        <p class="err">同意にチェックしてください</p>
+      </div>
+    </section>
+
+    <div class="submit-wrap">
+      <button type="submit" class="submit" id="submitBtn"><span class="en">REGISTER</span>マネージャー登録する</button>
+      <p class="submit-note" id="submitNote">送信後、登録費のお支払い方法をご案内します（免除の方を除く）</p>
+    </div>
+  </form>
+</main>
+
+<footer><p class="en">TOHOKU BEAUTY COLLECTION</p><p>東北ビューティーコレクション実行委員会</p></footer>
+</div>
+
+<!-- DONE -->
+<section class="done" id="doneView">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <p class="eyebrow en">REGISTRATION COMPLETED</p>
+  <h2 class="title" style="margin-top:14px"><span class="grad">THANK</span><span class="outline">YOU!</span></h2>
+  <p>マネージャー登録を受け付けました。<br>ようこそ、東北ビューティーコレクションへ！<br>ご登録のメールアドレスに<br>登録完了メールをお送りしています。</p>
+  <div class="receipt"><small>登録番号</small><b id="receiptNo">-</b></div>
+  <a class="pay" id="payLink" href="#" target="_blank" rel="noopener"><span class="en">PAYMENT</span><span id="payLabel">登録費を支払う</span></a>
+  <div id="bankBox"></div>
+  <p class="pay-note" id="payNote">決済ページ（Stripe）が開きます。<br>完了メールにも決済ページの<br>リンクを記載しています。</p>
+  <p style="font-size:13px;opacity:.75">活動内容については、実行委員会より<br>順次ご連絡いたします。<br>登録内容の変更は、メールへの返信または<br>公式LINEからお気軽にお申し付けください。</p>
+</section>
+
+<script>
+/* ===== 設定 ===== */
+const GAS_URL = "";                          // ← マネージャー登録用GASのウェブアプリURL（…/exec）を貼り付け
+const LINE_URL = "https://lin.ee/vPAXn58";  // 東北ビューティーコレクション公式LINE
+// 登録費のStripe決済リンク（金額ごと）。空欄の金額は完了画面で「実行委員会よりご案内」と表示
+const PAY_URLS = {
+  12100: "https://buy.stripe.com/cNi28r6v86O5cFvdBA0oM0r",  // ① 未出場・初マネージャー 12,100円
+  8800:  "https://buy.stripe.com/14AaEX1aO5K1gVLeFE0oM0p",  // ② ファイナリスト・初マネージャー 8,800円
+  3300:  "https://buy.stripe.com/4gM00jf1E1tLcFv1SS0oM0s"   // ③ 2回目以降・名刺のみ 3,300円
+};
+/* ================= */
+
+document.getElementById('lineLink').href = LINE_URL;
+
+const HISTORY = ["2024年（第1回）","2025年（第2回）","2026年（第3回）","出場していない"];
+const ROLES = ["出場者の募集活動","スポンサー獲得営業","ビューティーキャンプの運営","ファイナリストのサポート","広報・SNS","イベント企画","舞台・音響・照明","事務"];
+
+function buildChips(boxId, list){
+  const box = document.getElementById(boxId);
+  list.forEach(t => {
+    const l = document.createElement('label'); l.className = 'chip';
+    l.innerHTML = `<input type="checkbox" value="${t}"><span>${t}</span>`;
+    box.appendChild(l);
+  });
+  return box;
+}
+const historyBox = buildChips('historyChips', HISTORY);
+const roleBox = buildChips('roleChips', ROLES);
+
+/* 「出場していない」は他の年と同時に選べない */
+historyBox.addEventListener('change', e => {
+  const none = historyBox.querySelector('input[value="出場していない"]');
+  if (e.target === none && none.checked) historyBox.querySelectorAll('input').forEach(i => { if (i !== none) i.checked = false; });
+  else if (e.target !== none && e.target.checked) none.checked = false;
+});
+
+/* 振込先 */
+const BANK = { name: '七十七銀行 仙台東口支店', no: '普通 5056541', holder: 'トウホクビューティーコレクションジッコウイインカイ' };
+
+/* 登録費 */
+const PLANS = { '1':'TBC未出場・初マネージャー', '2':'TBCファイナリスト・初マネージャー', '3':'TBCファイナリスト・2回目以降' };
+const yen = n => n.toLocaleString('ja-JP') + '円';
+function feeItems(){
+  const p = radioVal('plan');
+  if (p === '1') return [['登録事務手数料',5500],['名刺',3300],['Tシャツ',3300]];
+  if (p === '2') return [['登録事務手数料',5500],['名刺',3300]];
+  if (p === '3') return radioVal('card') === '必要' ? [['名刺',3300]] : [];
+  return null;
+}
+function planOk(){
+  const p = radioVal('plan'); if (!p) return false;
+  const h = checked(historyBox); if (!h.length) return true;
+  const none = h.includes('出場していない');
+  return p === '1' ? none : !none;
+}
+function renderFee(){
+  const p = radioVal('plan');
+  document.getElementById('shirtWrap').style.display = p === '1' ? 'block' : 'none';
+  document.getElementById('cardWrap').style.display = p === '3' ? 'block' : 'none';
+  document.getElementById('planErr').textContent = (p && !planOk()) ? '出場歴と登録区分が合っていません。ご確認ください' : '登録区分を選択してください';
+  const box = document.getElementById('feeBox'), items = feeItems();
+  if (!items || (p === '3' && !radioVal('card'))) { box.style.display = 'none'; return; }
+  const total = items.reduce((a, i) => a + i[1], 0);
+  box.innerHTML = '登録費 <b>' + (total ? yen(total) : '0円（免除）') + '</b><small>' +
+    (items.length ? items.map(i => '<span style="white-space:nowrap">' + i[0] + ' ' + yen(i[1]) + '</span>').join('／') : '2回目以降のため登録事務手数料は免除') + '</small>';
+  box.style.display = 'block';
+  document.getElementById('payWrap').style.display = total ? 'block' : 'none';
+}
+const bank = document.getElementById('bank');
+bank.addEventListener('change', () => {
+  document.getElementById('payCardNote').style.display = bank.checked ? 'none' : 'block';
+  document.getElementById('bankNote').style.display = bank.checked ? 'block' : 'none';
+});
+document.querySelectorAll('input[name="plan"],input[name="card"]').forEach(i => i.addEventListener('change', renderFee));
+historyBox.addEventListener('change', renderFee);
+
+function radioVal(n){ const c = document.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
+function checked(box){ return [...box.querySelectorAll('input:checked')].map(i => i.value); }
+
+/* 郵便番号 */
+const zip = document.getElementById('zip');
+async function fillZip(){
+  const z = zip.value.replace(/[^0-9]/g,'');
+  if (z.length !== 7) return;
+  try{
+    const r = await fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + z);
+    const j = await r.json();
+    if (j.results && j.results[0]) {
+      const x = j.results[0];
+      const ad = document.getElementById('address');
+      ad.value = x.address1 + x.address2 + x.address3;
+      ad.focus(); update();
+    }
+  }catch(e){}
+}
+zip.addEventListener('input', () => { if (zip.value.replace(/[^0-9]/g,'').length === 7) fillZip(); });
+document.getElementById('zipBtn').addEventListener('click', fillZip);
+
+/* 文字数カウンター */
+[['skill','skillCount'],['motive','motiveCount'],['intro','introCount']].forEach(([id, cid]) => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => document.getElementById(cid).textContent = el.value.length);
+});
+
+
+/* バリデーション */
+const form = document.getElementById('entryForm');
+function checkField(f){
+  const t = f.dataset.type; let ok = true;
+  if (t === 'multi') ok = !!document.getElementById(f.dataset.group + 'Chips').querySelector('input:checked');
+  else if (t === 'radio') ok = !!radioVal(f.dataset.name);
+  else if (t === 'plan') ok = planOk();
+  else if (t === 'shirt') ok = radioVal('plan') !== '1' || !!document.getElementById('shirt').value;
+  else if (t === 'card') ok = radioVal('plan') !== '3' || !!radioVal('card');
+  else if (t === 'check') ok = f.querySelector('input').checked;
+  else {
+    const el = f.querySelector('input,select,textarea'); const v = el.value.trim();
+    ok = v !== '';
+    if (ok && t === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (ok && t === 'email2') ok = v === document.getElementById('email').value.trim();
+    if (ok && t === 'tel') ok = v.replace(/[^0-9]/g,'').length >= 10;
+  }
+  return ok;
+}
+function update(){
+  const fs = [...form.querySelectorAll('[data-req]')];
+  const done = fs.filter(checkField).length;
+  document.getElementById('bar').style.width = (done / fs.length * 100) + '%';
+  fs.forEach(f => { if (f.classList.contains('invalid') && checkField(f)) f.classList.remove('invalid'); });
+}
+form.addEventListener('input', update);
+form.addEventListener('change', update);
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fs = [...form.querySelectorAll('[data-req]')];
+  let first = null;
+  fs.forEach(f => { const ok = checkField(f); f.classList.toggle('invalid', !ok); if (!ok && !first) first = f; });
+  if (first) { first.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+
+  const g = id => document.getElementById(id).value.trim();
+  const payload = {
+    website: form.website.value,
+    name: g('name'), kana: g('kana'), nickname: g('nickname'), job: g('job'),
+    history: checked(historyBox).join('、'), award: g('award'),
+    zip: g('zip'), address: g('address'), tel: g('tel'), email: g('email'), lineName: g('lineName'), insta: g('insta'),
+    role: checked(roleBox).join('、'),
+    skill: g('skill'), motive: g('motive'), intro: g('intro'), message: g('message'),
+    publish: radioVal('publish'),
+    plan: radioVal('plan'), planName: PLANS[radioVal('plan')],
+    shirt: radioVal('plan') === '1' ? g('shirt') : '',
+    card: radioVal('plan') === '1' || radioVal('plan') === '2' ? '必要' : radioVal('card'),
+    feeDetail: feeItems().map(i => i[0] + ' ' + yen(i[1])).join('／') || '免除',
+    fee: feeItems().reduce((a, i) => a + i[1], 0)
+  };
+  payload.payment = !payload.fee ? '免除' : (bank.checked ? '銀行振込' : 'クレジットカード');
+
+  const btn = document.getElementById('submitBtn'), note = document.getElementById('submitNote');
+  btn.disabled = true; btn.innerHTML = '<span class="en">SENDING</span>送信中…'; note.textContent = '送信しています。画面を閉じずにお待ちください';
+
+  if (!GAS_URL) {
+    btn.disabled = false; btn.innerHTML = '<span class="en">REGISTER</span>マネージャー登録する';
+    note.textContent = '現在、受付の準備中です。恐れ入りますが、しばらくしてから再度お試しください。';
+    note.style.color = 'var(--err)';
+    return;
+  }
+  try{
+    const r = await fetch(GAS_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'error');
+    document.getElementById('receiptNo').textContent = j.id;
+    const url = PAY_URLS[payload.fee], link = document.getElementById('payLink'), pn = document.getElementById('payNote');
+    if (!payload.fee) { link.style.display = 'none'; pn.innerHTML = '登録費は免除です。<br>お支払いの必要はありません。'; }
+    else if (bank.checked) {
+      link.style.display = 'none'; pn.style.display = 'none';
+      document.getElementById('bankBox').innerHTML =
+        '<div class="bank-box"><p class="bank-ttl">マネージャー登録費 <span class="en">' + yen(payload.fee) + '</span><br>下記口座へお振込みください</p>' +
+        '<dl><dt>金融機関</dt><dd>' + BANK.name + '</dd><dt>口座番号</dt><dd>' + BANK.no + '</dd><dt>口座名義</dt><dd>' + BANK.holder + '</dd></dl>' +
+        '<ul><li>振込名義はご登録のお名前でお願いします</li><li>振込手数料はご負担ください</li><li>お振込み期限：登録から14日以内</li></ul>' +
+        '<p class="bank-mail">同じ内容を登録完了メールでもお送りしています</p></div>';
+    }
+    else if (!url) { link.style.display = 'none'; pn.innerHTML = '登録費 ' + yen(payload.fee) + ' のお支払い方法は、<br>実行委員会よりご案内いたします。'; }
+    else { link.href = url; document.getElementById('payLabel').textContent = '登録費 ' + yen(payload.fee) + ' を支払う'; }
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('doneView').classList.add('show');
+    window.scrollTo(0,0);
+  }catch(err){
+    btn.disabled = false; btn.innerHTML = '<span class="en">REGISTER</span>マネージャー登録する';
+    note.textContent = '送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。';
+    note.style.color = 'var(--err)';
+  }
+});
+</script>
+</body>
+</html>
