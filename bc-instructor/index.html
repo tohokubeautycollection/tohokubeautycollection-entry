@@ -151,6 +151,14 @@ textarea.short{min-height:100px}
 .receipt small{display:block;font-size:11px;letter-spacing:.25em;opacity:.7}
 .receipt b{font-family:"Montserrat",sans-serif;font-size:24px;letter-spacing:.06em}
 
+.fee-card{display:block;text-align:center;padding:16px 18px;border-radius:16px;background:linear-gradient(120deg,rgba(18,163,127,.1),rgba(212,166,74,.14));border:1.5px solid rgba(18,163,127,.3)}
+.fee-label{font-weight:700;font-size:14px;color:var(--sub)}
+.fee-price{white-space:nowrap;margin-top:2px}
+.fee-price .en{font-size:32px;font-weight:800;letter-spacing:.02em}
+.fee-price small{font-size:12px;color:var(--sub);margin-left:2px}
+.pay-btn{display:block;margin-top:14px;text-align:center;text-decoration:none;border-radius:999px;padding:16px;font-weight:900;font-size:16px;letter-spacing:.08em;color:#fff;background:#0f1d1a}
+.pay-btn .en{display:block;font-size:10.5px;font-weight:700;letter-spacing:.3em;opacity:.8}
+.done-pay{display:inline-block;margin-top:24px;padding:16px 30px;background:var(--grad)}
 footer{text-align:center;font-size:11px;color:var(--sub);padding:0 16px 40px}
 footer .en{font-weight:700;letter-spacing:.25em}
 </style>
@@ -382,9 +390,25 @@ footer .en{font-weight:700;letter-spacing:.25em}
       <div style="height:18px"></div>
     </section>
 
-    <!-- 06 AGREE -->
+    <!-- 06 FEE -->
     <section class="sec">
-      <div class="sec-head"><span class="sec-no">06</span><p class="sec-title">AGREEMENT<small>確認事項</small></p></div>
+      <div class="sec-head"><span class="sec-no">06</span><p class="sec-title">SPONSOR FEE<small>講師スポンサー料</small></p></div>
+      <div class="fee-card">
+        <p class="fee-label">BC講師スポンサー料</p>
+        <p class="fee-price"><span class="en">¥55,000</span><small>（税込）</small></p>
+      </div>
+      <a class="pay-btn" href="https://buy.stripe.com/6oUbJ106K6O5cFv0OO0oM0q" target="_blank" rel="noopener"><span class="en">PAY WITH CARD</span>クレジットカードで支払う</a>
+      <ul class="rules">
+        <li>お支払いはStripeの決済ページ（別画面）で行います</li>
+        <li>講師登録の送信後にお支払いいただいても大丈夫です。完了画面にもお支払いボタンを表示します</li>
+        <li>銀行振込をご希望の方は、メッセージ欄にその旨をご記入ください</li>
+      </ul>
+      <div style="height:18px"></div>
+    </section>
+
+    <!-- 07 AGREE -->
+    <section class="sec">
+      <div class="sec-head"><span class="sec-no">07</span><p class="sec-title">AGREEMENT<small>確認事項</small></p></div>
       <div class="policy">
         ご記入いただいた個人情報は、東北ビューティーコレクション実行委員会からのご連絡、講座・大会の運営、謝礼のお支払い等の目的にのみ使用し、ご本人の同意なく第三者に提供することはありません。<br><br>
         肩書き・活動名・講師紹介文・プロフィール写真は、下記で「掲載OK」を選択された場合に限り、公式サイト・公式SNS・チラシ等の講師紹介に使用します。<br><br>
@@ -432,6 +456,7 @@ footer .en{font-weight:700;letter-spacing:.25em}
   <h2 class="title" style="margin-top:14px"><span class="grad">THANK</span><span class="outline">YOU!</span></h2>
   <p>講師登録を受け付けました。<br>ご登録のメールアドレスに<br>登録完了メールをお送りしています。</p>
   <div class="receipt"><small>登録番号</small><b id="receiptNo">-</b></div>
+  <div><a class="pay-btn done-pay" href="https://buy.stripe.com/6oUbJ106K6O5cFv0OO0oM0q" target="_blank" rel="noopener"><span class="en">PAY ¥55,000</span>講師スポンサー料を支払う</a></div>
   <p style="font-size:13px;opacity:.75">講座内容・日程については、実行委員会より<br>順次ご連絡いたします。<br>写真や登録内容の変更は、メールへの返信または<br>公式LINEからお気軽にお申し付けください。</p>
 </section>
 
