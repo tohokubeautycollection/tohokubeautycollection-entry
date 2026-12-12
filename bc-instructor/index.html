@@ -158,6 +158,7 @@ textarea.short{min-height:100px}
 .fee-price small{font-size:12px;color:var(--sub);margin-left:2px}
 .pay-btn{display:block;margin-top:14px;text-align:center;text-decoration:none;border-radius:999px;padding:16px;font-weight:900;font-size:16px;letter-spacing:.08em;color:#fff;background:#0f1d1a}
 .pay-btn .en{display:block;font-size:10.5px;font-weight:700;letter-spacing:.3em;opacity:.8}
+.bank-check{margin-top:14px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700}
 .done-pay{display:inline-block;margin-top:24px;padding:16px 30px;background:var(--grad)}
 footer{text-align:center;font-size:11px;color:var(--sub);padding:0 16px 40px}
 footer .en{font-weight:700;letter-spacing:.25em}
@@ -397,11 +398,16 @@ footer .en{font-weight:700;letter-spacing:.25em}
         <p class="fee-label">BC講師スポンサー料</p>
         <p class="fee-price"><span class="en">¥55,000</span><small>（税込）</small></p>
       </div>
-      <a class="pay-btn" href="https://buy.stripe.com/6oUbJ106K6O5cFv0OO0oM0q" target="_blank" rel="noopener"><span class="en">PAY WITH CARD</span>クレジットカードで支払う</a>
-      <ul class="rules">
-        <li>お支払いはStripeの決済ページ（別画面）で行います</li>
-        <li>講師登録の送信後にお支払いいただいても大丈夫です。完了画面にもお支払いボタンを表示します</li>
-        <li>銀行振込をご希望の方は、メッセージ欄にその旨をご記入ください</li>
+      <label class="agree bank-check"><input type="checkbox" id="bank"><span>銀行振込で支払う</span></label>
+      <div id="cardWrap">
+        <a class="pay-btn" href="https://buy.stripe.com/6oUbJ106K6O5cFv0OO0oM0q" target="_blank" rel="noopener"><span class="en">PAY WITH CARD</span>クレジットカードで支払う</a>
+        <ul class="rules">
+          <li>お支払いはStripeの決済ページ（別画面）で行います</li>
+          <li>講師登録の送信後にお支払いいただいても大丈夫です。完了画面にもお支払いボタンを表示します</li>
+        </ul>
+      </div>
+      <ul class="rules" id="bankNote" style="display:none">
+        <li>振込先は、ご登録後に実行委員会からご案内します</li>
       </ul>
       <div style="height:18px"></div>
     </section>
@@ -456,7 +462,7 @@ footer .en{font-weight:700;letter-spacing:.25em}
   <h2 class="title" style="margin-top:14px"><span class="grad">THANK</span><span class="outline">YOU!</span></h2>
   <p>講師登録を受け付けました。<br>ご登録のメールアドレスに<br>登録完了メールをお送りしています。</p>
   <div class="receipt"><small>登録番号</small><b id="receiptNo">-</b></div>
-  <div><a class="pay-btn done-pay" href="https://buy.stripe.com/6oUbJ106K6O5cFv0OO0oM0q" target="_blank" rel="noopener"><span class="en">PAY ¥55,000</span>講師スポンサー料を支払う</a></div>
+  <div id="donePay"><a class="pay-btn done-pay" href="https://buy.stripe.com/6oUbJ106K6O5cFv0OO0oM0q" target="_blank" rel="noopener"><span class="en">PAY ¥55,000</span>講師スポンサー料を支払う</a></div>
   <p style="font-size:13px;opacity:.75">講座内容・日程については、実行委員会より<br>順次ご連絡いたします。<br>写真や登録内容の変更は、メールへの返信または<br>公式LINEからお気軽にお申し付けください。</p>
 </section>
 
@@ -515,6 +521,13 @@ async function fillZip(){
 }
 zip.addEventListener('input', () => { if (zip.value.replace(/[^0-9]/g,'').length === 7) fillZip(); });
 document.getElementById('zipBtn').addEventListener('click', fillZip);
+
+/* 支払方法 */
+const bank = document.getElementById('bank');
+bank.addEventListener('change', () => {
+  document.getElementById('cardWrap').style.display = bank.checked ? 'none' : 'block';
+  document.getElementById('bankNote').style.display = bank.checked ? 'block' : 'none';
+});
 
 /* 文字数カウンター */
 [['lectureBody','lectureCount'],['career','careerCount'],['intro','introCount']].forEach(([id, cid]) => {
@@ -597,7 +610,7 @@ form.addEventListener('submit', async e => {
     day: checked(dayBox).join('、'),
     years: g('years'), license: g('license'), career: g('career'), intro: g('intro'),
     route: withOther(checked(routeBox), 'routeOther').join('、'),
-    message: g('message'),
+    message: (bank.checked ? '［支払方法：銀行振込］' : '［支払方法：クレジットカード］') + (g('message') ? ' ' + g('message') : ''),
     publish: radioVal('publish'),
     photoProfile: photos.profile, photoActivity: photos.activity
   };
@@ -620,6 +633,7 @@ form.addEventListener('submit', async e => {
       id = j.id;
     }
     document.getElementById('receiptNo').textContent = id;
+    document.getElementById('donePay').innerHTML = bank.checked ? '<p style="font-size:14px">講師スポンサー料（¥55,000）の振込先は、<br>実行委員会から追ってご案内します。</p>' : document.getElementById('donePay').innerHTML;
     document.getElementById('formView').style.display = 'none';
     document.getElementById('doneView').classList.add('show');
     window.scrollTo(0,0);
