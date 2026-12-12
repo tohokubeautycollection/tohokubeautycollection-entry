@@ -159,6 +159,14 @@ textarea.short{min-height:100px}
 .pay-btn{display:block;margin-top:14px;text-align:center;text-decoration:none;border-radius:999px;padding:16px;font-weight:900;font-size:16px;letter-spacing:.08em;color:#fff;background:#0f1d1a}
 .pay-btn .en{display:block;font-size:10.5px;font-weight:700;letter-spacing:.3em;opacity:.8}
 .bank-check{margin-top:14px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.bank-box{max-width:420px;margin:26px auto 0;padding:20px 20px 16px;border-radius:20px;background:#fff;color:var(--ink);text-align:left}
+.bank-ttl{margin:0!important;font-size:15px!important;font-weight:900;line-height:1.6!important;text-align:center}
+.bank-ttl .en{font-size:20px;letter-spacing:.02em}
+.bank-box dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin-top:16px;padding:16px;border-radius:14px;background:#f2f5f3}
+.bank-box dt{font-size:12px;color:var(--sub);font-weight:700;padding-top:2px}
+.bank-box dd{font-size:16px;font-weight:900;word-break:break-all}
+.bank-box ul{margin-top:12px;padding-left:1.2em;font-size:13px;color:var(--sub);line-height:1.8}
+.bank-mail{margin-top:10px!important;font-size:12px!important;color:var(--sub);text-align:center}
 .done-pay{display:inline-block;margin-top:24px;padding:16px 30px;background:var(--grad)}
 footer{text-align:center;font-size:11px;color:var(--sub);padding:0 16px 40px}
 footer .en{font-weight:700;letter-spacing:.25em}
@@ -407,7 +415,7 @@ footer .en{font-weight:700;letter-spacing:.25em}
         </ul>
       </div>
       <ul class="rules" id="bankNote" style="display:none">
-        <li>振込先は、ご登録後に実行委員会からご案内します</li>
+        <li>振込先は、登録完了画面と登録完了メールでご案内します</li>
       </ul>
       <div style="height:18px"></div>
     </section>
@@ -462,6 +470,22 @@ footer .en{font-weight:700;letter-spacing:.25em}
   <h2 class="title" style="margin-top:14px"><span class="grad">THANK</span><span class="outline">YOU!</span></h2>
   <p>講師登録を受け付けました。<br>ご登録のメールアドレスに<br>登録完了メールをお送りしています。</p>
   <div class="receipt"><small>登録番号</small><b id="receiptNo">-</b></div>
+  <template id="bankTpl">
+    <div class="bank-box">
+      <p class="bank-ttl">講師スポンサー料 <span class="en">¥55,000</span>（税込）<br>下記口座へお振込みください</p>
+      <dl>
+        <dt>金融機関</dt><dd>七十七銀行 仙台東口支店</dd>
+        <dt>口座番号</dt><dd>普通 5056541</dd>
+        <dt>口座名義</dt><dd>トウホクビューティーコレクションジッコウイインカイ</dd>
+      </dl>
+      <ul>
+        <li>振込名義はご登録のお名前でお願いします</li>
+        <li>振込手数料はご負担ください</li>
+        <li>お振込み期限：登録から14日以内</li>
+      </ul>
+      <p class="bank-mail">同じ内容を登録完了メールでもお送りしています</p>
+    </div>
+  </template>
   <div id="donePay"><a class="pay-btn done-pay" href="https://buy.stripe.com/6oUbJ106K6O5cFv0OO0oM0q" target="_blank" rel="noopener"><span class="en">PAY ¥55,000</span>講師スポンサー料を支払う</a></div>
   <p style="font-size:13px;opacity:.75">講座内容・日程については、実行委員会より<br>順次ご連絡いたします。<br>写真や登録内容の変更は、メールへの返信または<br>公式LINEからお気軽にお申し付けください。</p>
 </section>
@@ -610,7 +634,8 @@ form.addEventListener('submit', async e => {
     day: checked(dayBox).join('、'),
     years: g('years'), license: g('license'), career: g('career'), intro: g('intro'),
     route: withOther(checked(routeBox), 'routeOther').join('、'),
-    message: (bank.checked ? '［支払方法：銀行振込］' : '［支払方法：クレジットカード］') + (g('message') ? ' ' + g('message') : ''),
+    message: g('message'),
+    payment: bank.checked ? '銀行振込' : 'クレジットカード',
     publish: radioVal('publish'),
     photoProfile: photos.profile, photoActivity: photos.activity
   };
@@ -633,7 +658,7 @@ form.addEventListener('submit', async e => {
       id = j.id;
     }
     document.getElementById('receiptNo').textContent = id;
-    document.getElementById('donePay').innerHTML = bank.checked ? '<p style="font-size:14px">講師スポンサー料（¥55,000）の振込先は、<br>実行委員会から追ってご案内します。</p>' : document.getElementById('donePay').innerHTML;
+    if (bank.checked) document.getElementById('donePay').innerHTML = document.getElementById('bankTpl').innerHTML;
     document.getElementById('formView').style.display = 'none';
     document.getElementById('doneView').classList.add('show');
     window.scrollTo(0,0);
